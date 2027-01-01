@@ -1,0 +1,5 @@
+# Los lanzadores comparan SHA-256 de los bytes publicados.
+instaladores/*.R text eol=lf
+instaladores/*.ps1 text eol=lf
+instaladores/*.sh text eol=lf
+pruebas/*.py text eol=lf

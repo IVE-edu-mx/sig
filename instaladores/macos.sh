@@ -23,7 +23,15 @@ git_ok(){
   [ "$(command -v git)" != /usr/bin/git ] || xcode-select -p >/dev/null 2>&1
 }
 studio_ok(){ [ -d /Applications/RStudio.app ] || [ -d "$HOME/Applications/RStudio.app" ]; }
-echo 'Plan: completar Git, rig, R 4.6.2, RStudio, sf y terra. Verificar QGIS LTR.'
+printf 'IVE | SIG 0.5.0-pre.1 | macOS %s | %s\n' "$(sw_vers -productVersion)" "$arch"
+echo "Disco disponible en la carpeta del usuario (KiB): $(df -Pk "$HOME" | awk 'END {print $4}')"
+echo "Memoria física (bytes): $(sysctl -n hw.memsize)"
+for f in base.R curso.R control.R; do
+  [ -f "$f" ] || fallo "Falta $f. Usa la carpeta completa."
+done
+if [ -x "$prefix/bin/brew" ]; then echo 'Homebrew localizado'; else echo 'Homebrew ausente. Si faltan programas, consulta https://brew.sh/'; fi
+echo 'Plan 1 | Completar Git, rig, R 4.6.2, RStudio, pak y biblioteca personal.'
+echo 'Plan 2 | Instalar sf y terra si faltan. Verificar QGIS LTR.'
 git_ok && echo 'Git localizado' || echo 'Git pendiente'
 command -v rig >/dev/null && echo 'rig localizado' || echo 'rig pendiente'
 studio_ok && echo 'RStudio localizado' || echo 'RStudio pendiente'
@@ -59,6 +67,7 @@ fi
 export IVE_R
 studio_ok || brew_add --cask rstudio
 studio_ok || fallo 'Confirma la ubicación de RStudio.'
+rig run --no-project -r "$IVE_R" base.R || fallo 'Base de R pendiente. Se detiene la fase geoespacial.'
 rig run --no-project -r "$IVE_R" curso.R
 # No usar un GDAL externo para interpretar la versión de QGIS.
 shopt -s nullglob
