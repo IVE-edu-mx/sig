@@ -4,7 +4,7 @@ Repositorio académico de la asignatura de posgrado en Sistemas de Información 
 
 ## Instala las herramientas de SIG
 
-**Piloto 0.5.0-pre.1 para revisión docente.** Cierra RStudio y QGIS. Abre una consola normal, copia **solo la línea de tu sistema** con el botón de la esquina superior derecha, pégala y pulsa **Enter**.
+**Instalador piloto 0.5.0-pre.1, en revisión docente.** Para realizar la instalación piloto, abre PowerShell en Windows o Terminal en macOS. Copia **solo el comando de tu sistema** con el botón de la esquina superior derecha, pégalo y pulsa **Enter**.
 
 ### Windows x64 · PowerShell
 
@@ -18,11 +18,11 @@ Repositorio académico de la asignatura de posgrado en Sistemas de Información 
 (f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL 'https://raw.githubusercontent.com/IVE-edu-mx/sig/9a7b5f2c08d7d63b2a482adb46bf9c49b8c2b5b8/instaladores/iniciar.sh' -o "$f" && printf '%s  %s\n' 'ca301694f953cdf1c2ce229acf64187d27da1529e1d724385226626b4e4c92c6' "$f" | shasum -a 256 -c - && /bin/bash "$f")
 ```
 
-### Continúa en la consola
+### Completa la instalación
 
-1. Lee el plan. Escribe **SI** para continuar o pulsa **Enter** para cancelar. Atiende los permisos y mensajes de los instaladores.
-2. El asistente prepara Git, rig, R 4.6.2, RStudio Desktop, la biblioteca personal y pak. En Windows también incluye Windows Terminal y Rtools45. Después prepara sf y terra y comprueba QGIS.
-3. Si falta QGIS en Windows, sigue la [guía de OSGeo4W](instaladores/GUIA.md#si-falta-qgis) y repite la misma línea. En Mac puedes confirmar con **LTR** cuando se ofrezca la versión del curso.
-4. Busca **Base R OK**, **R espacial OK** y **Control QGIS OK**. En Windows busca también **Rtools OK**. [Comprueba RStudio](instaladores/GUIA.md#cómo-saber-que-terminó).
+1. Lee el plan de instalación. Escribe **SI** para continuar o pulsa **Enter** para cancelar.
+2. Sigue las indicaciones y atiende las solicitudes de permisos. El asistente prepara Git, rig, R 4.6.2, RStudio Desktop, la biblioteca personal y pak. En Windows también instala Windows Terminal y Rtools45. Después prepara sf y terra, y comprueba QGIS.
+3. Si falta QGIS en Windows, sigue la [guía de OSGeo4W](instaladores/GUIA.md#si-falta-qgis) y vuelve a ejecutar el comando. En macOS, puedes confirmar con **LTR** cuando se ofrezca la versión del curso.
+4. Al terminar, busca **Base R OK**, **R espacial OK** y **Control QGIS OK**. En Windows, busca también **Rtools OK**. [Comprueba RStudio](instaladores/GUIA.md#cómo-saber-que-terminó).
 
 **¿Recibiste un aviso de firma?** Detente y consulta la [guía de firmas](instaladores/GUIA.md#firmas-en-windows). Si te falta WinGet o Homebrew, revisa los [requisitos](instaladores/GUIA.md#requisitos). Puedes compartir el primer error con tu docente sin enviar datos personales.
